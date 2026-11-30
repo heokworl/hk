@@ -19,6 +19,7 @@ jobs:
       - name: Validate database and access rules
         run: node tests/guild-hunter-db.mjs
       - name: Validate pages and administrator controls
+        if: success() || failure()
         run: node tests/guild-hunter-ui.mjs
       - name: Check real mobile and desktop layout
         run: node tests/guild-hunter-layout.mjs

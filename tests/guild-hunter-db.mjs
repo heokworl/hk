@@ -128,6 +128,7 @@ console.log('PASS: pending/approved/legacy RPC security, daily KST-cycle heal, 2
 {
 await db.exec("alter table auth.users add column if not exists raw_user_meta_data jsonb default '{}'::jsonb;alter table auth.users add column if not exists email text;");
 await db.exec(readFileSync(new URL('../character-name-crop.sql',import.meta.url),'utf8'));
+await db.exec('update guild_profiles set username_key=lower(username)');
 const beforeProfiles=(await db.query('select * from guild_profiles order by user_id')).rows,beforePayouts=(await db.query('select * from quest_reward_payouts order by quest_id,user_id')).rows,beforeBoss=(await db.query('select quest_id,boss_hp,state,turn_no from raid_battles order by quest_id')).rows;
 const update=readFileSync(new URL('../guild-hunter-update.sql',import.meta.url),'utf8');await db.exec(update);
 assert.equal((await db.query('select count(*)::int n from guild_title_icons')).rows[0].n,32);assert.equal((await db.query('select count(*)::int n from guild_boss_designs')).rows[0].n,12);
