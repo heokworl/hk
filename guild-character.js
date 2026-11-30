@@ -12,6 +12,7 @@
    const c=character||{},title=c.titles?.find(t=>t.id===c.title_id),url=portraitURL(c.portrait_path);
    return '<div class="hunter-card-main"><div class="hunter-portrait">'+(url?'<img src="'+esc(url)+'" alt="캐릭터 이미지" loading="lazy">':emblem('gate')+'<span>NO PORTRAIT</span>')+'</div><div class="hunter-card-info"><span class="hunter-card-label">REGISTERED HUNTER</span><h3 class="id-card-name">'+esc(api.getName())+'</h3><p class="hunter-department">'+esc(departments[c.department]||'소속 부서 미등록')+'</p><div class="hunter-designations"><span class="hunter-rank">'+esc(c.rank||'—')+'<small>등급</small></span>'+(title?'<span class="hunter-title" title="'+esc(title.description)+'">'+emblem(title.emblem)+'<span>'+esc(title.label)+'</span></span>':'<span class="hunter-no-title">칭호 미설정</span>')+'</div><button type="button" class="hunter-edit" data-character-edit>캐릭터 수정 ↗</button></div></div>';
   }
+  function profileMarkup(){const c=character||{},title=c.titles?.find(t=>t.id===c.title_id),url=portraitURL(c.portrait_path);return '<div class="profile-dossier"><div class="profile-dossier-portrait">'+(url?'<img src="'+esc(url)+'" alt="캐릭터 프로필">':emblem('gate'))+'</div><div class="profile-dossier-info"><span>ADVENTURER PROFILE</span><h2>'+esc(api.getName())+'</h2><p>'+esc(departments[c.department]||'소속 미등록')+' · '+esc(c.rank?c.rank+'등급':'등급 미등록')+'</p>'+(title?'<div class="hunter-title">'+emblem(title.emblem)+esc(title.label)+'</div>':'')+'<button class="hunter-edit" data-character-edit type="button">캐릭터 수정 ↗</button></div></div>';}
   function bindCards(){document.querySelectorAll('[data-character-edit]').forEach(b=>b.addEventListener('click',openEditor));document.querySelectorAll('.hunter-portrait img').forEach(img=>img.addEventListener('error',()=>{img.parentElement.innerHTML=emblem('gate')+'<span>이미지 확인 필요</span>'},{once:true}))}
   async function loadCharacter(){
    const uid=getUser()?.id;if(!uid)return;if(loading?.uid===uid)return loading.promise;
@@ -65,7 +66,7 @@
    catch(error){if(getUser()?.id===uid)$('eventItemStatus').textContent='이벤트 지급 오류: '+(error.code==='23505'?'같은 이름의 아이템이 있습니다. 기존 아이템 추가 지급 메뉴를 이용하거나 다른 이름을 입력해 주세요.':error.message);}
    finally{eventBusy=false;eventForm.querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=false)}
   });
-  return {cardMarkup,bindCards,loadCharacter,loadGrantCatalog,fillUsers,grantItems:()=>catalog,openEditor,reset(){++seq;character=null;catalog=[];loading=null;eventRequest=null;resetCrop();if(dialog.close)dialog.close();else dialog.removeAttribute('open');form.reset();eventForm.reset();$('characterStatus').textContent='';$('characterEditorStatus').textContent='';$('eventItemStatus').textContent='';$('eventRecipient').innerHTML='<option value="">캐릭터 선택</option>';}};
+  return {cardMarkup,profileMarkup,bindCards,loadCharacter,loadGrantCatalog,fillUsers,grantItems:()=>catalog,openEditor,reset(){++seq;character=null;catalog=[];loading=null;eventRequest=null;resetCrop();if(dialog.close)dialog.close();else dialog.removeAttribute('open');form.reset();eventForm.reset();$('characterStatus').textContent='';$('characterEditorStatus').textContent='';$('eventItemStatus').textContent='';$('eventRecipient').innerHTML='<option value="">캐릭터 선택</option>';}};
  }
  window.CheonhoGuild={create};
 })();
