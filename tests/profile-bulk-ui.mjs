@@ -25,13 +25,13 @@ for(const script of [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/
 const settle=()=>new Promise(resolve=>setTimeout(resolve,45));
 await settle();authCallback('SIGNED_IN',{user:{id:'a',user_metadata:{display_name:'ABLE'}}});await settle();w.document.querySelector('[data-page="profile"]').click();await settle();
 const target=()=>w.document.querySelector('[data-item-target]'),input=()=>w.document.querySelector('[data-use-quantity]'),button=()=>w.document.querySelector('[data-confirm-use]');
-assert(input());assert.equal(input().max,'5');assert(button().disabled);
+w.document.querySelector('[data-open-item-use]').click();assert(w.document.querySelector('#inventoryUseDialog').open);assert(input());assert.equal(input().max,'5');assert.equal(target().value,'a');assert(!button().disabled);
 target().value='b';target().dispatchEvent(new w.Event('change'));input().value='3';input().dispatchEvent(new w.Event('input'));
 assert(!button().disabled);assert(button().textContent.includes('3개'));
 button().click();button().click();await settle();assert.equal(calls,1);
 assert(w.document.querySelector('#profileStatus').textContent.includes('2개 사용 완료'));
 assert(w.document.querySelector('#profileStatus').textContent.includes('나머지 1개'));
-assert.equal(input().max,'3');assert.equal(input().value,'1');
+assert(!w.document.querySelector('#inventoryUseDialog').open);w.document.querySelector('[data-open-item-use]').click();assert.equal(input().max,'3');assert.equal(input().value,'1');
 target().value='b';target().dispatchEvent(new w.Event('change'));input().value='100';input().dispatchEvent(new w.Event('input'));assert(button().disabled);
-w.document.querySelector('[data-cancel-use]').click();assert.equal(input().value,'1');assert.equal(target().value,'');assert(button().disabled);
+w.document.querySelector('[data-cancel-use]').click();assert(!w.document.querySelector('#inventoryUseDialog').open);w.document.querySelector('[data-open-item-use]').click();assert.equal(input().value,'1');assert.equal(target().value,'a');assert(!button().disabled);
 dom.window.close();console.log('PASS: profile bulk quantity, selected target, single request, partial consumption receipt, new stock and cancel');

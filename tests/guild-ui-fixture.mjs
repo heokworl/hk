@@ -17,4 +17,5 @@ export function installGuildFixture(w,client,html){
  w.eval(readFileSync(new URL('../guild-membership.js',import.meta.url),'utf8'));
  w.eval(readFileSync(new URL('../guild-character.js',import.meta.url),'utf8'));
  w.eval(readFileSync(new URL('../guild-operations.js',import.meta.url),'utf8'));
+ w.eval(readFileSync(new URL('../guild-item-use.js',import.meta.url),'utf8'));
 }

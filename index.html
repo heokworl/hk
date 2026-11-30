@@ -616,14 +616,14 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="./raid-battle.css?v=4">
-<script src="./raid-battle.js?v=8"></script>
+<script src="./raid-battle.js?v=9"></script>
 <style>
 /* Home / compact guild terminal */
 .guild-home-link{display:block;line-height:0}.guild-home-link:focus-visible{outline:2px solid #ff6377;outline-offset:8px}
 .bookmark-nav{grid-template-columns:repeat(8,minmax(0,1fr))}
 #homePage{padding:34px 26px 40px;color:#edf0f5}.home-kicker{font-size:10px;letter-spacing:.2em;color:#ff7587;margin:0 0 9px}.home-heading{font-size:20px;font-weight:650;line-height:1.5;margin:0 0 25px}.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.member-id-card{position:relative;grid-column:1/-1;padding:25px 28px;border:1px solid #67707f;border-radius:12px;background:linear-gradient(115deg,#292c35,#17191f 75%);overflow:hidden}.member-id-card:after{content:'天護';position:absolute;right:24px;top:36px;font-size:76px;font-weight:800;color:#ffffff06;pointer-events:none}.id-card-top{display:flex;justify-content:space-between;gap:12px;color:#c4cad4;font-size:10px;letter-spacing:.16em;padding-bottom:17px;border-bottom:1px solid #ffffff20}.id-card-name{font-size:24px;margin:23px 0 6px;line-height:1.4}.id-card-login{font-size:12px;color:#b9c2d1;margin:0 0 22px;overflow-wrap:anywhere}.id-card-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:420px;font-size:11px;color:#d5dce7}.id-card-stats progress{width:100%;height:6px;display:block;margin-top:8px;accent-color:#ff6377}.id-card-stats .mp{accent-color:#a9bddb}.id-card-gold{margin:23px 0 0;font-size:12px;color:#e7ecf5}.home-block{min-width:0;padding-top:9px}.home-block h3{font-size:15px;margin:0 0 20px;color:#f0f2f6}.home-row{border-top:1px solid #383c46;padding:18px 0;display:grid;gap:10px}.home-row strong{font-size:13px;line-height:1.65}.home-row small,.home-empty{font-size:12px;line-height:1.9;color:#b8c0ce}.home-row a,.home-row button,.home-more{justify-self:start;background:transparent;border:1px solid #93505d;color:#ffabb7;border-radius:5px;padding:7px 11px;font:inherit;font-size:11px;text-decoration:none;cursor:pointer}.home-result{border-left:3px solid #ff6377;padding:12px 16px;margin-bottom:24px;background:#ff63770c;font-size:13px;line-height:1.8;color:#f7dce1}
 @media(max-width:600px){.bookmark-nav{grid-template-columns:repeat(4,minmax(0,1fr))}#homePage{padding:28px 18px}.home-grid{grid-template-columns:1fr;gap:28px}.member-id-card{padding:21px}.id-card-name{font-size:22px}}
-</style><link rel="stylesheet" href="./guild-character.css?v=4"><script src="./guild-character.js?v=8"></script><link rel="stylesheet" href="./guild-operations.css?v=2"><script src="./guild-operations.js?v=6"></script><link rel="stylesheet" href="./guild-membership.css?v=3"><script src="./guild-membership.js?v=3"></script><link rel="stylesheet" href="./guild-quest-builder.css?v=2"><script src="./guild-quest-builder.js?v=2"></script><link rel="stylesheet" href="./boss-catalog.css?v=1"><script src="./boss-catalog.js?v=1"></script><link rel="stylesheet" href="./guild-identity.css?v=1"><script src="./guild-identity.js?v=1"></script></head>
+</style><link rel="stylesheet" href="./guild-character.css?v=4"><script src="./guild-character.js?v=8"></script><link rel="stylesheet" href="./guild-operations.css?v=2"><script src="./guild-operations.js?v=7"></script><link rel="stylesheet" href="./guild-membership.css?v=3"><script src="./guild-membership.js?v=3"></script><link rel="stylesheet" href="./guild-quest-builder.css?v=2"><script src="./guild-quest-builder.js?v=2"></script><link rel="stylesheet" href="./boss-catalog.css?v=1"><script src="./boss-catalog.js?v=1"></script><link rel="stylesheet" href="./guild-identity.css?v=1"><script src="./guild-identity.js?v=1"></script><link rel="stylesheet" href="./guild-item-use.css?v=1"><script src="./guild-item-use.js?v=1"></script></head>
 <body>
 <main class="shell">
   <div class="topline"><span><i class="sigil">✧</i> &nbsp;天護 · HUNTER GUILD</span><span>GUILD HEADQUARTERS · KOREA</span></div>
@@ -1081,7 +1081,7 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
   </section>
   </div>
 </main><dialog id="memberPortraitDialog" class="operations-dialog portrait-lightbox" aria-label="캐릭터 이미지 확대"><button type="button" id="memberPortraitClose" class="filter-button">닫기</button><img id="memberPortraitLarge" alt="확대된 캐릭터 프로필"></dialog><dialog id="raidRosterDialog" class="operations-dialog" aria-labelledby="raidRosterTitle"><h2 id="raidRosterTitle">토벌 참여자</h2><p id="raidRosterCount" class="operations-note"></p><div id="raidRosterMembers"></div><div class="raid-roster-add"><select id="raidRosterAddUser" aria-label="추가할 캐릭터"></select><button type="button" class="button" id="raidRosterAdd">참여자 추가</button></div><p id="raidRosterStatus" class="status" role="status"></p><button type="button" id="raidRosterClose" class="filter-button">닫기</button></dialog><dialog id="sellItemDialog" class="operations-dialog" aria-labelledby="sellItemTitle"><h2 id="sellItemTitle">아이템 되팔기</h2><p id="sellItemInfo" class="operations-note"></p><form id="sellItemForm"><label>판매 수량<input id="sellItemQuantity" type="number" min="1" max="1000" value="1" step="1" required></label><p id="sellItemEstimate"></p><p id="sellItemStatus" class="status" role="status"></p><div class="operations-dialog-actions"><button type="button" id="sellItemClose" class="filter-button">취소</button><button type="submit" id="sellItemConfirm" class="button">되팔기 확정</button></div></form></dialog>
-<dialog id="characterEditor" class="character-dialog" aria-labelledby="characterEditorTitle"><h2 id="characterEditorTitle">◇ 캐릭터 수정</h2><p class="editor-intro">이름, 부여받은 칭호와 이미지를 수정할 수 있습니다.</p><form id="characterForm"><div class="character-fields"><label class="character-wide">캐릭터 이름<input id="characterName" type="text" required maxlength="40" autocomplete="off" placeholder="이름 (최대 40자)"></label><div class="character-wide"><div id="characterIdentityInfo" class="character-managed-info">관리자 인증 정보</div><p class="character-managed-note">헌터 등급과 부서는 관리자만 변경할 수 있습니다.</p></div><label class="character-wide">대표 칭호<select id="characterTitle"><option value="">칭호 없음</option></select></label></div><div class="character-image-row"><div id="characterPortraitPreview" class="character-image-preview"></div><div class="character-image-controls"><label for="characterImage">캐릭터 이미지<input type="file" id="characterImage" accept="image/png,image/jpeg,image/webp"></label><small>PNG · JPG · WebP / 최대 10MB<br>원하는 영역을 크롭해서 적용</small><button type="button" id="characterImageRemove" class="filter-button">이미지 제거</button></div></div><section id="characterCropPanel" class="portrait-crop" hidden aria-label="이미지 크롭"><div class="portrait-crop-stage"><canvas id="characterCropCanvas" width="224" height="290" aria-label="이미지를 드래그해서 크롭 위치 조절"></canvas></div><div class="portrait-crop-controls"><h3>이미지 크롭</h3><p>회원증에 들어갈 영역입니다.<br>이미지를 드래그하거나 슬라이더로 조절하세요.</p><label for="characterCropZoom">확대 <output id="characterCropZoomValue">1.00×</output><input type="range" id="characterCropZoom" min="1" max="4" step="0.01" value="1"></label><label for="characterCropX">좌우 위치<input type="range" id="characterCropX" min="0" max="100" step="0.1" value="50"></label><label for="characterCropY">상하 위치<input type="range" id="characterCropY" min="0" max="100" step="0.1" value="50"></label></div></section><p id="characterEditorStatus" class="status" role="status"></p><div class="character-editor-actions"><button type="button" id="characterClose" class="filter-button">닫기</button><button type="submit" id="characterSave" class="button">변경 저장</button></div></form></dialog>
+<dialog id="inventoryUseDialog" class="inventory-use-dialog" aria-labelledby="inventoryUseTitle"><div class="inventory-use-heading"><div><h2 id="inventoryUseTitle">아이템 사용</h2><small id="inventoryUseStock"></small></div><button type="button" id="inventoryUseClose" class="inventory-use-x" aria-label="사용창 닫기">×</button></div><p id="inventoryUseDescription"></p><form id="inventoryUseForm"><label>사용 대상<select id="inventoryUseTarget" required data-item-target=""><option value="">대상 선택</option></select></label><label>사용 수량<input type="number" id="inventoryUseQuantity" min="1" max="1000" value="1" step="1" inputmode="numeric" required data-use-quantity=""></label><p class="inventory-use-help">회복에 필요한 만큼만 소모됩니다.</p><div class="inventory-use-actions"><button type="submit" id="inventoryUseConfirm" class="button" data-confirm-use="">1개 사용</button><button type="button" id="inventoryUseCancel" class="filter-button" data-cancel-use>취소</button></div><p id="inventoryUseStatus" class="status" role="status" aria-live="polite"></p></form></dialog><dialog id="characterEditor" class="character-dialog" aria-labelledby="characterEditorTitle"><h2 id="characterEditorTitle">◇ 캐릭터 수정</h2><p class="editor-intro">이름, 부여받은 칭호와 이미지를 수정할 수 있습니다.</p><form id="characterForm"><div class="character-fields"><label class="character-wide">캐릭터 이름<input id="characterName" type="text" required maxlength="40" autocomplete="off" placeholder="이름 (최대 40자)"></label><div class="character-wide"><div id="characterIdentityInfo" class="character-managed-info">관리자 인증 정보</div><p class="character-managed-note">헌터 등급과 부서는 관리자만 변경할 수 있습니다.</p></div><label class="character-wide">대표 칭호<select id="characterTitle"><option value="">칭호 없음</option></select></label></div><div class="character-image-row"><div id="characterPortraitPreview" class="character-image-preview"></div><div class="character-image-controls"><label for="characterImage">캐릭터 이미지<input type="file" id="characterImage" accept="image/png,image/jpeg,image/webp"></label><small>PNG · JPG · WebP / 최대 10MB<br>원하는 영역을 크롭해서 적용</small><button type="button" id="characterImageRemove" class="filter-button">이미지 제거</button></div></div><section id="characterCropPanel" class="portrait-crop" hidden aria-label="이미지 크롭"><div class="portrait-crop-stage"><canvas id="characterCropCanvas" width="224" height="290" aria-label="이미지를 드래그해서 크롭 위치 조절"></canvas></div><div class="portrait-crop-controls"><h3>이미지 크롭</h3><p>회원증에 들어갈 영역입니다.<br>이미지를 드래그하거나 슬라이더로 조절하세요.</p><label for="characterCropZoom">확대 <output id="characterCropZoomValue">1.00×</output><input type="range" id="characterCropZoom" min="1" max="4" step="0.01" value="1"></label><label for="characterCropX">좌우 위치<input type="range" id="characterCropX" min="0" max="100" step="0.1" value="50"></label><label for="characterCropY">상하 위치<input type="range" id="characterCropY" min="0" max="100" step="0.1" value="50"></label></div></section><p id="characterEditorStatus" class="status" role="status"></p><div class="character-editor-actions"><button type="button" id="characterClose" class="filter-button">닫기</button><button type="submit" id="characterSave" class="button">변경 저장</button></div></form></dialog>
 <script>
 (()=>{
   const SUPABASE_URL='https://lbprhoqyvnztshxiskkd.supabase.co';
@@ -1101,8 +1101,6 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
   ];
   let currentUser=null,questStatus=[],shopCatalog=[],purchaseRows=[],inventoryRows=[],usedRows=[],adminUsers=[],refreshId=0,authMode='login',showJoinedOnly=false,currentBalance=0,isAdmin=false,currentName='모험가',sessionCheckBusy=false,activePage='home';
 
-  let selectedUseItem=null,selectedUseTarget='';
-  const profileUseQuantities=new Map();
   let questDetails=[],itemTargets=[],questCategory='all',expansionBusy=false;
   let questServerOffset=0,questExpiryTimer=null;
   let questVisibility=null,restoreRequest=0,isApproved=false,accessReady=false;
@@ -1111,8 +1109,9 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
   function questIsVisible(q){return !(q.failure_hide_at&&Date.parse(q.failure_hide_at)<=Date.now()+questServerOffset)&&!statusFor(q.id).awarded&&(questVisibility===null||questVisibility.has(q.id))}
   const guildExtras=window.CheonhoGuild.create({client:supabase,getUser:()=>currentUser,getAdmin:()=>isAdmin,getName:()=>currentName,onCharacterChanged:renderHome,onNameChanged:async name=>{if(name)currentName=name;await Promise.all([loadWallet(),loadExpansion()]);},onGrantCatalogChanged:drawAdminItems,afterGrant:async()=>{await Promise.all([loadPurchases(),loadAdminUsers()])}});
   const guildOps=window.CheonhoOperations.create({client:supabase,getUser:()=>currentUser,getAdmin:()=>isAdmin,getName:()=>currentName,getUsers:()=>adminUsers,getInventory:()=>inventoryRows,questName:id=>quests.find(q=>q.id===id)?.title||id,onCardsChanged:drawAdminRoster,onInventoryChanged:drawProfile,refreshAccounts:async()=>{await guildPermissions.refreshAccess();await Promise.all([loadWallet(),loadPurchases(),loadShopCatalog(),loadExpansion(),loadBoard()]);if(isAdmin)await loadAdminUsers();}});
-  const guildPermissions=window.CheonhoPermissions.create({client:supabase,getUser:()=>currentUser,getAdmin:()=>isAdmin,questName:id=>quests.find(q=>q.id===id)?.title||id,onApprovalsChanged:drawAdminRoster,onReturned:async result=>{if(result?.userId===currentUser?.id){window.location.replace('./index.html');return}await Promise.all([loadBoard(),loadWallet(),loadAdminUsers()]);guildPermissions.refreshAccess();},onAccess:data=>{const was=isApproved,ready=accessReady;isApproved=data?.approved===true;if(data)isAdmin=Boolean(data.is_admin);accessReady=accessReady||Boolean(data);document.getElementById('adminBadge').classList.toggle('hidden',!isAdmin);setPageAccess(Boolean(currentUser));document.body.classList.toggle('membership-pending',Boolean(currentUser)&&!isApproved);document.getElementById('membershipStatus').textContent=currentUser&&!isApproved?(data?'관리자 이용 승인 대기 중입니다. 승인 전에는 회원증만 볼 수 있습니다.':'이용 권한을 확인할 수 없습니다.') : '';if(data&&Number.isFinite(Number(data.hp)))renderMemberVitals(data);if(!isApproved){window.CheonhoRaid?.destroy();guildOps.reset();guildIdentity?.reset();adminUsers=[];adminMemberStatus=[];adminUsedRows=[];document.getElementById('memberStatusRows').replaceChildren();questStatus=[];questDetails=[];inventoryRows=[];purchaseRows=[];usedRows=[];showPage('home');}else if(!was&&ready){Promise.all([loadBoard(),loadShopCatalog(),loadPurchases(),loadWallet()]);}renderHome();drawList();}});
+  const guildPermissions=window.CheonhoPermissions.create({client:supabase,getUser:()=>currentUser,getAdmin:()=>isAdmin,questName:id=>quests.find(q=>q.id===id)?.title||id,onApprovalsChanged:drawAdminRoster,onReturned:async result=>{if(result?.userId===currentUser?.id){window.location.replace('./index.html');return}await Promise.all([loadBoard(),loadWallet(),loadAdminUsers()]);guildPermissions.refreshAccess();},onAccess:data=>{const was=isApproved,ready=accessReady;isApproved=data?.approved===true;if(data)isAdmin=Boolean(data.is_admin);accessReady=accessReady||Boolean(data);document.getElementById('adminBadge').classList.toggle('hidden',!isAdmin);setPageAccess(Boolean(currentUser));document.body.classList.toggle('membership-pending',Boolean(currentUser)&&!isApproved);document.getElementById('membershipStatus').textContent=currentUser&&!isApproved?(data?'관리자 이용 승인 대기 중입니다. 승인 전에는 회원증만 볼 수 있습니다.':'이용 권한을 확인할 수 없습니다.') : '';if(data&&Number.isFinite(Number(data.hp)))renderMemberVitals(data);if(!isApproved){window.CheonhoRaid?.destroy();guildOps.reset();guildIdentity?.reset();inventoryUseModal?.reset();adminUsers=[];adminMemberStatus=[];adminUsedRows=[];document.getElementById('memberStatusRows').replaceChildren();questStatus=[];questDetails=[];inventoryRows=[];purchaseRows=[];usedRows=[];showPage('home');}else if(!was&&ready){Promise.all([loadBoard(),loadShopCatalog(),loadPurchases(),loadWallet()]);}renderHome();drawList();}});
   const guildIdentity=window.CheonhoIdentity?.create({client:supabase,getUser:()=>currentUser,getAdmin:()=>isAdmin,afterAssigned:async uid=>{if(uid===currentUser?.id)await guildExtras.loadCharacter();await guildOps.loadAdmin();}});
+  const inventoryUseModal=window.CheonhoItemUse?.create({getUser:()=>currentUser,getApproved:()=>isApproved,getName:()=>currentName,getInventory:()=>inventoryRows,getTargets:()=>itemTargets,getBusy:()=>itemUseBusy,use:useItem,getMessage:()=>document.getElementById('profileStatus').textContent});
   const questBuilder=window.CheonhoQuestBuilder?.create({client:supabase,getAdmin:()=>isAdmin,onCreated:async()=>{await loadBoard();await loadAdminUsers();}});
   const raidId=new URLSearchParams(location.search).get('raid');
   function questDifficulty(q){const ranks='FEDCBAS',r=ranks.includes(q.rank)&&q.rank?.length===1?q.rank:ranks[Math.max(0,Math.min(6,(q.difficulty.match(/★/g)||[]).length-1))];return `<span class="quest-grade">${r}등급 <span>${'★'.repeat(ranks.indexOf(r)+1)}</span></span>`}
@@ -1173,7 +1172,7 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
     if(!details.error)questDetails=details.data||[];
     if(!targets.error)itemTargets=targets.data||[];
     renderMemberVitals(stats.error?null:stats.data);
-    if(!itemTargets.some(x=>x.user_id===selectedUseTarget))selectedUseTarget='';
+    inventoryUseModal?.sync();
     drawProfile();
     drawList();drawAdminQuestGates();
     if(raidId&&(!raidRouteOpened||activePage==='raid')){
@@ -1248,15 +1247,14 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
   }
   function setPageAccess(loggedIn){document.querySelectorAll('.bookmark[data-page]').forEach(button=>{const page=button.dataset.page;if(page==='home')return;button.classList.toggle('hidden',!loggedIn||!isApproved||(page==='admin'&&!isAdmin));});}
   function showSignedOut(message=''){
-    guildExtras.reset();guildOps.reset();guildPermissions.reset();guildIdentity?.reset();isApproved=false;accessReady=false;document.body.classList.remove('membership-pending');questVisibility=null;++restoreRequest;document.getElementById('adminRestoreMember').innerHTML='<option value="">캐릭터를 먼저 선택하세요</option>';
+    guildExtras.reset();guildOps.reset();guildPermissions.reset();guildIdentity?.reset();inventoryUseModal?.reset();isApproved=false;accessReady=false;document.body.classList.remove('membership-pending');questVisibility=null;++restoreRequest;document.getElementById('adminRestoreMember').innerHTML='<option value="">캐릭터를 먼저 선택하세요</option>';
     ++memberStatusRequest;document.querySelector('#memberStatusRows').replaceChildren();document.querySelector('#memberStatusMessage').textContent='';
     document.querySelector('#headerHp').textContent='—';document.querySelector('#headerMp').textContent='—';
     for(const id of ['headerHpBar','headerMpBar']){document.getElementById(id).value=0;document.getElementById(id).setAttribute('aria-label','로그인 후 확인');}
     window.CheonhoRaid?.destroy();raidRouteOpened=false;
     ++raidAccessRequest;document.querySelector('#raidGame').textContent='로그인 후 이용해 주세요.';document.querySelector('#raidVersion').textContent='';
     adminMemberStatus=[];adminUsedRows=[];document.querySelector('#adminSummaryUsers').textContent='—';document.querySelector('#adminSummaryQuests').textContent='—';document.querySelector('#adminSummaryRestore').textContent='—';setAdminTab('members');
-    profileUseQuantities.clear();
-    currentUser=null;questDetails=[];itemTargets=[];selectedUseItem=null;selectedUseTarget='';currentBalance=0;isAdmin=false;currentName='모험가';purchaseRows=[];inventoryRows=[];usedRows=[];adminUsers=[];shopCatalog=shopCatalog.map(item=>({...item,owned_quantity:0}));loginCard.classList.remove('hidden');userPanel.classList.add('hidden');setPageAccess(false);showPage('home');renderHome();
+    currentUser=null;questDetails=[];itemTargets=[];currentBalance=0;isAdmin=false;currentName='모험가';purchaseRows=[];inventoryRows=[];usedRows=[];adminUsers=[];shopCatalog=shopCatalog.map(item=>({...item,owned_quantity:0}));loginCard.classList.remove('hidden');userPanel.classList.add('hidden');setPageAccess(false);showPage('home');renderHome();
     document.querySelector('#toggleJoined').disabled=true;
     document.querySelector('#profileLogoutButton').disabled=true;
     document.querySelector('#shopWallet').textContent='로그인 후 소지금 표시';
@@ -1336,33 +1334,14 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
     document.getElementById('purchaseSummary').textContent=currentUser?purchaseRows.length+'종 · '+purchaseRows.reduce((sum,r)=>sum+(Number(r.total_paid??r.price_paid)||0),0).toLocaleString('ko-KR')+'G':'0종';document.getElementById('usedSummary').textContent=currentUser?usedRows.length+'회':'0회';if(!currentUser){document.getElementById('purchaseDetails').open=false;document.getElementById('usedDetails').open=false;}
     if(!currentUser||!isApproved){history.innerHTML='<div class="profile-empty">로그인하면 구매 기록을 볼 수 있어요.</div>';inventory.innerHTML='<div class="profile-empty">로그인하면 보유 아이템을 볼 수 있어요.</div>';used.innerHTML='<div class="profile-empty">로그인하면 사용 기록을 볼 수 있어요.</div>';return}
     history.innerHTML=purchaseRows.length?purchaseRows.map(row=>`<div class="list-row inventory-row"><strong>${escapeHtml(row.item_name)} <small>× ${Number(row.quantity)||1}</small></strong><span>총 ${Number(row.total_paid??row.price_paid).toLocaleString('ko-KR')}G · 최근 구매 ${new Date(row.purchased_at).toLocaleDateString('ko-KR')}</span></div>`).join(''):'<div class="profile-empty">구매한 상품이 없습니다.</div>';
-    inventory.innerHTML=inventoryRows.length?inventoryRows.map(row=>`<article class="inventory-slot"><div class="inventory-slot-top"><span class="inventory-slot-icon" aria-hidden="true">✦</span><span class="inventory-quantity">× ${Number(row.quantity)||1}</span></div><strong class="inventory-slot-name">${escapeHtml(row.item_name)}</strong><span class="inventory-slot-source">${escapeHtml(row.acquisition_type||'구매')}</span>${`<div class="item-use-panel"><strong class="item-use-title">아이템 사용</strong><label>사용 대상<select data-item-target="${escapeHtml(row.item_id)}"><option value="">대상 선택</option>${itemTargets.map(target=>`<option value="${escapeHtml(target.user_id)}" ${selectedUseItem===row.item_id&&selectedUseTarget===target.user_id?'selected':''}>${escapeHtml(target.username)}</option>`).join('')}</select></label><label class="item-quantity-label">사용 수량<input type="number" min="1" max="${Math.min(1000,Number(row.quantity)||1)}" step="1" inputmode="numeric" data-use-quantity="${escapeHtml(row.item_id)}" value="${profileUseQuantities.get(row.item_id)??1}" ${itemUseBusy?'disabled':''}><small>보유 수량 안에서 선택 · 회복에 필요한 만큼만 소모</small></label><div class="item-use-actions"><button class="button" type="button" data-confirm-use="${escapeHtml(row.item_id)}" ${itemUseBusy||selectedUseItem!==row.item_id||!selectedUseTarget||!Number.isInteger(profileUseQuantities.get(row.item_id)??1)||(profileUseQuantities.get(row.item_id)??1)<1||(profileUseQuantities.get(row.item_id)??1)>Math.min(1000,Number(row.quantity)||1)?'disabled':''}>${profileUseQuantities.get(row.item_id)??1}개 사용 확정</button><button class="logout" type="button" data-cancel-use ${itemUseBusy?'disabled':''}>취소</button></div></div>`}</article>`).join(''):'<div class="profile-empty">보유 아이템이 없습니다.</div>';
+    inventory.innerHTML=inventoryRows.length?inventoryRows.map(row=>`<article class="inventory-slot"><div class="inventory-slot-top"><span class="inventory-slot-icon" aria-hidden="true">✦</span><span class="inventory-quantity">× ${Number(row.quantity)||1}</span></div><strong class="inventory-slot-name">${escapeHtml(row.item_name)}</strong><span class="inventory-slot-source">${escapeHtml(row.acquisition_type||'구매')}</span><button class="button inventory-use-button" type="button" data-open-item-use="${escapeHtml(row.item_id)}" ${itemUseBusy?'disabled':''}>사용</button></article>`).join(''):'<div class="profile-empty">보유 아이템이 없습니다.</div>';
     used.innerHTML=usedRows.length?guildOps.compactUsed(usedRows):'<div class="profile-empty">아직 사용한 아이템이 없습니다.</div>';
     guildOps.decorateInventory();
-    inventory.querySelectorAll('[data-item-target]').forEach(select=>select.addEventListener('change',()=>{
-      if(itemUseBusy)return;
-      selectedUseItem=select.dataset.itemTarget;
-      selectedUseTarget=select.value;
-      drawProfile();
-    }));
-    inventory.querySelectorAll('[data-use-quantity]').forEach(input=>input.addEventListener('input',()=>{
-      if(itemUseBusy)return;
-      const itemId=input.dataset.useQuantity,quantity=Number(input.value),valid=Number.isInteger(quantity)&&quantity>=1&&quantity<=Number(input.max);
-      profileUseQuantities.set(itemId,quantity);
-      const button=input.closest('.inventory-slot').querySelector('[data-confirm-use]');
-      button.disabled=!valid||selectedUseItem!==itemId||!selectedUseTarget||itemUseBusy;
-      button.textContent=valid?quantity+'개 사용 확정':'수량 확인';
-    }));
-    inventory.querySelectorAll('[data-confirm-use]').forEach(button=>button.addEventListener('click',()=>{
-      const quantity=Number(button.closest('.inventory-slot').querySelector('[data-use-quantity]').value);
-      useItem(button.dataset.confirmUse,selectedUseTarget,quantity);
-    }));
-
-    inventory.querySelectorAll('[data-cancel-use]').forEach(button=>button.addEventListener('click',()=>{
-      if(itemUseBusy)return;const input=button.closest('.inventory-slot').querySelector('[data-use-quantity]');if(input)profileUseQuantities.delete(input.dataset.useQuantity);selectedUseItem=null;selectedUseTarget='';drawProfile();
-    }));
+    inventory.querySelectorAll('[data-open-item-use]').forEach(button=>button.addEventListener('click',()=>inventoryUseModal?.open(button.dataset.openItemUse)));
+    inventoryUseModal?.sync();
   }
   function showPage(page){
+    if(page!=='profile')inventoryUseModal?.close();
     if((!currentUser||!isApproved)&&page!=='home')page='home';
     if(page==='admin'&&!isAdmin)return;
     const changed=activePage!==page;activePage=page;
@@ -1489,6 +1468,7 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
     if(!targetId){document.querySelector('#profileStatus').textContent='아이템을 사용할 대상을 선택해 주세요.';return}
     const owned=Number(inventoryRows.find(row=>row.item_id===itemId)?.quantity)||0;
     if(!Number.isInteger(quantity)||quantity<1||quantity>Math.min(1000,owned)){document.querySelector('#profileStatus').textContent='보유 수량 안에서 사용할 수량을 입력해 주세요.';return}
+    const callerId=currentUser.id;let committedUse=null;
     itemUseBusy=true;
     drawProfile();
     const status=document.querySelector('#profileStatus');
@@ -1496,6 +1476,7 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
     status.textContent='아이템을 사용하는 중…';
     try{
       const {data,error}=await supabase.rpc('use_shop_items_bulk_v1',{p_item_id:itemId,p_target_user_id:targetId,p_quantity:quantity});
+      if(currentUser?.id!==callerId)return;
       if(error){status.textContent=error.code==='PGRST202'?'다중 아이템 사용 DB 설정이 필요합니다. profile-bulk-item-use.sql을 실행해 주세요.':'아이템 사용 오류: '+error.message;return}
       if(data?.status==='in_battle'){status.textContent='전투 중에는 토벌 페이지에서 턴 행동으로 아이템을 사용해 주세요.';return}
       if(data?.status==='already_full'){status.textContent=(data.target_name||'대상')+'의 회복 가능한 HP·MP가 이미 가득 차 있어 물약을 소모하지 않았습니다.';return}
@@ -1504,17 +1485,18 @@ body{padding:20px 14px;color:var(--ink);background:radial-gradient(ellipse at 50
         status.textContent=data?.status==='not_owned'?'서버에서 사용 가능한 수량을 찾지 못했습니다. 표시 수량과 사용 함수의 계산이 일치하는지 확인이 필요합니다.':'아이템 사용 실패: '+String(data?.status||data);
         return;
       }
-      selectedUseItem=null;selectedUseTarget='';profileUseQuantities.delete(itemId);
+      committedUse=data;
       await Promise.all([loadPurchases(),loadShopCatalog(),loadExpansion()]);
       if(isAdmin)await loadAdminMemberStatus();
       const effects=[];
       if(data.hp_restored)effects.push('HP +'+data.hp_restored);
       if(data.mp_restored)effects.push('MP +'+data.mp_restored);
       status.textContent=(data.target_name||'대상')+'에게 아이템 '+data.used_quantity+'개 사용 완료'+(effects.length?' · '+effects.join(' / ')+' · 현재 HP '+data.hp+'/200, MP '+data.mp+'/200':'')+(data.unused_quantity>0?' · 나머지 '+data.unused_quantity+'개는 소모하지 않았습니다.':'');
-    }catch(error){status.textContent='아이템 사용 오류: '+String(error?.message||error)}
+    }catch(error){if(currentUser?.id===callerId)status.textContent=committedUse?'아이템 사용은 완료됐습니다. 목록을 새로고침해 주세요.':'아이템 사용 오류: '+String(error?.message||error)}
     finally{
       itemUseBusy=false;drawProfile();
     }
+    return committedUse;
   }
   async function grantGold(){
     if(!isAdmin)return;
