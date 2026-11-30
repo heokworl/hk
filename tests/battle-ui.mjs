@@ -6,7 +6,7 @@ const w=dom.window;
 const timers=[];w.setInterval=fn=>{timers.push(fn);return timers.length};w.clearInterval=()=>{};w.confirm=()=>true;
 w.eval(readFileSync(new URL('../raid-battle.js',import.meta.url),'utf8'));
 let state={quest_id:'raid-a',state:'waiting',turn_no:1,boss_hp:1000,boss_max_hp:1000,boss_name:'균열체',player_damage:20,boss_damage:10,revision:0,can_start:true,inventory:[],logs:[],has_older_logs:false,members:[{user_id:'a',username:'<ABLE>',hp:200,mp:200,acted:false,blocked:false},{user_id:'b',username:'B',hp:200,mp:200,acted:false,blocked:false}]};
-let notification,channels=0,removed=0,vitals=0,permission=true,actionCalls=0;
+let notification,channels=0,removed=0,vitals=0,permission=true,actionCalls=0,returned=0;
 const client={
  async rpc(name,args){
   if(!permission)return {data:null,error:{code:'42501',message:'참여 권한 없음'}};
@@ -24,7 +24,7 @@ const client={
  removeChannel(){removed++}
 };
 const container=w.document.querySelector('#game');
-const config={client,questId:'raid-a',userId:'a',container,onVitalsChanged:()=>vitals++};
+const config={client,questId:'raid-a',userId:'a',container,onVitalsChanged:()=>vitals++,onFinished:result=>{assert.equal(result.state,'returned');returned++}};
 const settle=()=>new Promise(resolve=>setTimeout(resolve,20));
 await w.CheonhoRaid.open(config);await settle();
 assert(container.querySelector('.raid-start'));assert.equal(channels,1);assert(container.textContent.includes('<ABLE>'));assert.equal(container.querySelector('able'),null);
@@ -37,8 +37,8 @@ notification();await settle();assert(container.textContent.includes('960'));asse
 // Returning to a suspended page must resubscribe without creating duplicate widgets.
 w.CheonhoRaid.suspend();assert(removed>0);w.CheonhoRaid.resume();await settle();assert.equal(container.querySelectorAll('.raid-boss').length,1);assert.equal(channels,2);
 // Revoked membership must clear the boss, roster and logs instead of leaving stale content.
-permission=false;notification();await settle();assert.equal(container.querySelector('.raid-boss'),null);assert(container.textContent.includes('참여 권한 없음'));assert(!container.textContent.includes('<ABLE>'));
-permission=true;container.querySelector('.raid-refresh').click();await settle();assert(container.querySelector('.raid-boss'));
+permission=false;notification();await settle();assert.equal(container.querySelector('.raid-boss'),null);assert.equal(returned,1);assert.equal(container.children.length,0);assert(!container.textContent.includes('<ABLE>'));
+permission=true;w.CheonhoRaid.destroy();await w.CheonhoRaid.open(config);await settle();assert(container.querySelector('.raid-boss'));
 w.CheonhoRaid.destroy();assert.equal(container.children.length,0);
 // A late response for a logged-out account must not put protected content back.
 let resolveRead;

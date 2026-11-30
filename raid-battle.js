@@ -31,7 +31,7 @@
     return `<li class="raid-member${m.hp<=0?' is-down':''}"><div class="raid-member-name"><strong>${escape(m.username)}</strong><span>${text}</span></div><label>HP <span>${m.hp} / 200</span><progress class="raid-hp" value="${clamp(m.hp,200)}" max="200"></progress></label><label>MP <span>${m.mp} / 200</span><progress class="raid-mp" value="${clamp(m.mp,200)}" max="200"></progress></label></li>`;
   }
   function inventoryPanel(r,disabled){
-    const items=r.state?.inventory||[],targets=r.inventoryReady?(r.state?.members||[]).filter(m=>!m.blocked&&m.can_target!==false):[];
+    const items=r.state?.inventory||[],targets=r.inventoryReady?(r.state?.members||[]).filter(m=>!m.blocked&&m.can_target!==false&&m.hp>0):[];
     disabled=disabled||!r.inventoryReady;
     const problem=r.inventoryProblem||(!r.state?'전투 접근 권한 확인 후 사용할 수 있습니다.':'');
     return `<aside class="raid-inventory"><div class="raid-section-heading"><h3>아이템 인벤토리</h3></div><p class="raid-inventory-note">공격 또는 아이템 중 턴당 하나만 선택할 수 있습니다. 아이템 효과는 전원 행동 완료 후 적용됩니다.</p><p class="raid-inventory-status" role="status">${escape(problem)}</p><div class="raid-inventory-list">${items.length?items.map(item=>{
@@ -86,7 +86,7 @@
         const {data,error}=await r.client.rpc('raid_get_state_v1',{p_quest_id:r.questId});
         if(!valid(r))return;
         if(error)throw error;
-        if(data?.quest_id===r.questId&&['victory','defeat'].includes(data.state)){r.finished=true;clearInterval(r.timer);stopChannel(r);r.container.replaceChildren();if(r.onFinished)r.onFinished(data);else window.location.replace('./index.html');return;}
+        if(data?.quest_id===r.questId&&['victory','defeat','returned'].includes(data.state)){r.finished=true;clearInterval(r.timer);stopChannel(r);r.container.replaceChildren();if(r.onFinished)r.onFinished(data);else window.location.replace('./index.html');return;}
         if(!data||data.quest_id!==r.questId||!Array.isArray(data.members))throw Error('전투 상태를 확인하지 못했습니다.');
         if(r.state&&Number(data.revision)<Number(r.state.revision))return;
         r.inventoryReady=Array.isArray(data.inventory);
@@ -116,7 +116,7 @@
         if(error.code==='42501'||error.code==='28000'){
           r.state=null;r.logs.clear();r.renderKey='';r.inventoryReady=false;r.inventoryProblem='전투 참여 권한이 없어 아이템을 사용할 수 없습니다.';
           r.container.querySelector('.raid-view').innerHTML='<div class="raid-combat-layout"><div class="raid-main-content"><div class="raid-placeholder">전투에 접근할 수 없습니다.</div></div>'+inventoryPanel(r,true)+'</div>';
-          syncLabel(r,'접근 권한 없음');stopChannel(r);
+          syncLabel(r,'접근 권한 없음');stopChannel(r);if(error.code==='42501'){r.finished=true;clearInterval(r.timer);r.container.replaceChildren();if(r.onFinished)r.onFinished({state:'returned',quest_id:r.questId,user_reward:0});else window.location.replace('./index.html');}
         }
       }
     })();
