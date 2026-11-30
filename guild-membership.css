@@ -2,3 +2,9 @@
 
 .admin-scroll-icon svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 #profileVitals{display:none!important}.membership-pending .bookmark[data-page]:not([data-page=home]),.membership-pending .content:not(#homePage){display:none!important}
+
+/* Name badges follow the name size; editor keeps a plain rank selector. */
+.hunter-rank-badge{width:1em;height:1.15em;min-width:18px;min-height:21px;flex:0 0 auto;vertical-align:-.2em}
+.hunter-rank-badge svg,.member-identity-text .hunter-rank-badge svg{width:100%;height:100%}
+.id-card-name .hunter-rank-badge,.profile-dossier-info h2 .hunter-rank-badge{vertical-align:-.2em}
+.character-fields #characterRankPreview{display:none!important;min-height:0}
