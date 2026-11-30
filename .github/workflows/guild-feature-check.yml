@@ -23,6 +23,9 @@ jobs:
         run: node tests/guild-hunter-ui.mjs
       - name: Check real mobile and desktop layout
         run: node tests/guild-hunter-layout.mjs
+      - name: Run existing regression suite
+        if: success() || failure()
+        run: npm --prefix tests test
       - uses: actions/upload-artifact@v4
         if: always()
         with:
