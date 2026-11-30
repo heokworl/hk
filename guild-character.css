@@ -7,3 +7,14 @@
 /* Keep the selected title beside the character name on both cards. */
 .id-card-name .hunter-name-title,.profile-dossier-info h2 .hunter-name-title{display:inline-flex;vertical-align:middle;margin-left:8px;padding:3px 8px;gap:5px;font-size:10px;font-weight:500;line-height:1.5;letter-spacing:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
 .hunter-name-title svg{width:15px;height:15px}
+
+/* Remove spacing formerly reserved for the separate rank/title rows. */
+.hunter-card-main{margin:18px 0}
+.hunter-card-info .id-card-name{margin:5px 0 5px}
+.hunter-card-info .hunter-department{margin:0}
+.hunter-card-info .hunter-edit{margin-top:8px}
+#profilePage .profile-dossier{padding-bottom:18px}
+.profile-dossier .profile-dossier-info h2{margin:5px 0 5px}
+.profile-dossier .profile-dossier-info p{margin-bottom:0}
+.profile-dossier .profile-dossier-info .hunter-edit{margin-top:8px}
+@media(max-width:540px){.hunter-card-main{margin:14px 0}}
