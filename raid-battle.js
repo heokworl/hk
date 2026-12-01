@@ -32,14 +32,14 @@
     return `<li class="raid-member${m.hp<=0?' is-down':''}"><div class="raid-member-name"><strong>${escape(m.username)}</strong><span>${text}</span></div><label>HP <span>${m.hp} / 200</span><progress class="raid-hp" value="${clamp(m.hp,200)}" max="200"></progress></label><label>MP <span>${m.mp} / 200</span><progress class="raid-mp" value="${clamp(m.mp,200)}" max="200"></progress></label></li>`;
   }
   function inventoryPanel(r,disabled){
-    const items=r.state?.inventory||[],targets=r.inventoryReady?(r.state?.members||[]).filter(m=>!m.blocked&&m.can_target!==false&&m.hp>0):[];
+    const items=r.state?.inventory||[],normalTargets=r.inventoryReady?(r.state?.members||[]).filter(m=>!m.blocked&&m.can_target!==false&&m.hp>0):[];
     disabled=disabled||!r.inventoryReady;
     const problem=r.inventoryProblem||(!r.state?'전투 접근 권한 확인 후 사용할 수 있습니다.':'');
-    return `<aside class="raid-inventory"><div class="raid-section-heading"><h3>아이템 인벤토리</h3></div><p class="raid-inventory-note">공격 또는 아이템 중 턴당 하나만 선택할 수 있습니다. 아이템 효과는 전원 행동 완료 후 적용됩니다.</p><p class="raid-inventory-status" role="status">${escape(problem)}</p><div class="raid-inventory-list">${items.length?items.map(item=>{
-      const previous=r.selectedTargets.get(item.item_id)||'';
+    return `<aside class="raid-inventory"><div class="raid-section-heading"><h3>아이템 인벤토리</h3></div><p class="raid-inventory-note">공격 또는 아이템 중 턴당 하나만 선택할 수 있습니다. 아이템 효과는 전원 행동 완료 후 적용됩니다. 강제 송환 주문서는 관리자 사용과 동일하게 즉시 적용됩니다.</p><p class="raid-inventory-status" role="status">${escape(problem)}</p><div class="raid-inventory-list">${items.length?items.map(item=>{
+      const itemDisabled=item.item_id==='forced-return-scroll'?(r.busy||!r.inventoryReady||r.state?.state!=='active'):disabled;const targets=item.item_id==='forced-return-scroll'?(r.state?.members||[]).filter(m=>m.can_target!==false):normalTargets;const previous=r.selectedTargets.get(item.item_id)||'';
       const selected=targets.some(target=>target.user_id===previous)?previous:'';
       if(!selected)r.selectedTargets.delete(item.item_id);
-      return `<article class="raid-inventory-item"><div class="raid-inventory-title"><strong>${escape(item.item_name)}</strong><span>× ${item.quantity}</span></div><p>${escape(item.description)}</p><small>사용 가능 ${item.quantity}개${item.reserved?' · 예약 '+item.reserved+'개':''}</small><label>사용 대상<select data-raid-target="${escape(item.item_id)}" ${disabled||item.quantity<1?'disabled':''}><option value="">대상 선택</option>${targets.map(target=>`<option value="${escape(target.user_id)}" ${selected===target.user_id?'selected':''}>${escape(target.user_id===r.userId?'나에게 사용 · '+target.username:target.username)} · HP ${target.hp}/200 · MP ${target.mp}/200</option>`).join('')}</select></label><button type="button" class="button" data-raid-use="${escape(item.item_id)}" ${disabled||item.quantity<1||!selected?'disabled':''}>아이템 사용 예약</button></article>`;
+      return `<article class="raid-inventory-item"><div class="raid-inventory-title"><strong>${escape(item.item_name)}</strong><span>× ${item.quantity}</span></div><p>${escape(item.description)}</p><small>사용 가능 ${item.quantity}개${item.reserved?' · 예약 '+item.reserved+'개':''}</small><label>사용 대상<select data-raid-target="${escape(item.item_id)}" ${itemDisabled||item.quantity<1?'disabled':''}><option value="">대상 선택</option>${targets.map(target=>`<option value="${escape(target.user_id)}" ${selected===target.user_id?'selected':''}>${escape(target.user_id===r.userId?'나에게 사용 · '+target.username:target.username)} · HP ${target.hp}/200 · MP ${target.mp}/200</option>`).join('')}</select></label><button type="button" class="button" data-raid-use="${escape(item.item_id)}" ${itemDisabled||item.quantity<1||!selected?'disabled':''}>${item.item_id==='forced-return-scroll'?'즉시 강제 송환':'아이템 사용 예약'}</button></article>`;
     }).join(''):'<p class="raid-inventory-empty">'+(problem?'인벤토리 연결 확인 중입니다.':'보유 아이템이 없습니다.')+'</p>'}</div></aside>`;
   }
   function renderLogs(r){
@@ -71,7 +71,7 @@
       r.container.querySelectorAll('[data-raid-target]').forEach(select=>select.addEventListener('change',()=>{
         r.selectedTargets.set(select.dataset.raidTarget,select.value);
         const button=select.closest('.raid-inventory-item').querySelector('[data-raid-use]');
-        button.disabled=attackDisabled||!select.value;
+        button.disabled=(select.dataset.raidTarget==='forced-return-scroll'?(r.busy||!r.inventoryReady||r.state?.state!=='active'):attackDisabled)||!select.value;
       }));
       r.container.querySelectorAll('[data-raid-use]').forEach(button=>button.addEventListener('click',()=>act(r,'item',button.dataset.raidUse,r.selectedTargets.get(button.dataset.raidUse))));
       renderLogs(r);
@@ -84,7 +84,7 @@
     if(r.fetching){r.refreshAgain=true;return r.fetching}
     r.fetching=(async()=>{
       try{
-        const {data,error}=await r.client.rpc('raid_get_state_v1',{p_quest_id:r.questId});
+        let {data,error}=await r.client.rpc(r.legacyState?'raid_get_state_v1':'guild_raid_state_v2',{p_quest_id:r.questId});if(error?.code==='PGRST202'){r.legacyState=true;({data,error}=await r.client.rpc('raid_get_state_v1',{p_quest_id:r.questId}));}
         if(!valid(r))return;
         if(error)throw error;
         if(data?.quest_id===r.questId&&['victory','defeat','returned'].includes(data.state)){r.finished=true;clearInterval(r.timer);stopChannel(r);r.container.replaceChildren();if(r.onFinished)r.onFinished(data);else window.location.replace('./index.html');return;}
@@ -133,9 +133,10 @@
     if(type==='start'&&!window.confirm('현재 참여 명단으로 공략을 시작할까요? 시작 후에는 새로 참여할 수 없습니다.'))return;
     r.busy=true;render(r);say(r,'');
     try{
-      const {data,error}=await r.client.rpc(type==='start'?'raid_start_v1':'raid_submit_choice_v2',type==='start'?{p_quest_id:r.questId}:{p_quest_id:r.questId,p_turn_no:expectedTurn,p_action:type,p_item_id:itemId,p_target_user_id:targetId});
+      const returning=type==='item'&&itemId==='forced-return-scroll';r.returnRequest??=crypto.randomUUID();const {data,error}=await r.client.rpc(returning?'use_return_scroll_v1':type==='start'?'raid_start_v1':'raid_submit_choice_v2',returning?{p_request_id:r.returnRequest,p_target_user_id:targetId}:type==='start'?{p_quest_id:r.questId}:{p_quest_id:r.questId,p_turn_no:expectedTurn,p_action:type,p_item_id:itemId,p_target_user_id:targetId});
       if(!valid(r))return;
       if(error)throw error;
+      if(returning){r.returnRequest=null;await refresh(r);say(r,'강제 송환 완료 · 주문서 1개 사용');return;}
       await refresh(r);
       const message={already_acted:'이미 이번 턴에 행동했습니다.',stale_turn:'다음 턴으로 넘어가 최신 상태를 불러왔습니다.',incapacitated:'HP가 0이어서 행동할 수 없습니다.',not_active:'현재 전투가 진행 중이지 않습니다.',not_owned:'사용 가능한 아이템 수량이 없습니다.',already_full:'대상의 HP·MP가 가득 차 있어 행동과 아이템을 소모하지 않았습니다.'}[data];
       if(message)say(r,message);
