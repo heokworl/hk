@@ -1,9 +1,14 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../guild-simulator.js'),'utf8'),sandbox);const s=sandbox.window.CheonhoSimulator;
-const party=['S','S','S','B','B'].map(rank=>({rank,...s.hunters[rank]}));
-assert(s.validateAdmission('S',party));assert(!s.validateAdmission('S',party.slice(1)));assert(s.validateAdmission('A',party));
-const r=s.simulate({grade:'S',party,boss:s.bosses.S,healer:0});assert(r.turn<=32);assert(r.members.every(m=>m.hp>=0&&m.mp>=0));assert(r.logs.every(l=>l.events.filter(e=>e.includes('참여자')&&!e.startsWith('보스')).length<=5));
-assert.equal(s.simulate({grade:'A',party:[{rank:'S',...s.hunters.S}],boss:{...s.bosses.A,hp:1},healer:0}).outcome,'victory');
-assert.equal(s.simulate({grade:'A',party:[{rank:'F',...s.hunters.F}],boss:s.bosses.A,healer:0}).outcome,'defeat');
-assert.equal(s.simulate({grade:'S',party,boss:{...s.bosses.S,limit:1},healer:0}).outcome,'limit');
-assert.throws(()=>s.simulate({grade:'S',party,boss:{...s.bosses.S,limit:Infinity},healer:0}));console.log('Simulator tests passed');
+assert.equal(Object.keys(s.bosses).join(''),'SABCDEF');assert.deepEqual(Object.values(s.hunters).map(h=>h.mp),[3000,1800,1080,600,360,216,120]);
+const expected={S:[80000,940,1620,1100,540,2200],A:[48000,720,1170,880,360,1650],B:[32000,580,850,440,180,990],C:[22400,330,540,270,110,550],D:[13600,210,280,160,70,270],E:[8000,130,180,90,30,160],F:[4000,70,100,40,10,80]};
+for(const [g,want] of Object.entries(expected))assert.deepEqual(['hp','attack','skill','cost','aoe','aoeCost'].map(k=>s.bosses[g][k]),want);
+const party=['F','F'].map(rank=>({rank,...s.hunters[rank]}));assert.doesNotThrow(()=>s.simulate({grade:'S',party,boss:s.bosses.S,healer:0}));
+for(const grade of Object.keys(s.bosses)){const r=s.simulate({grade,party:[{rank:grade,...s.hunters[grade]}],boss:s.bosses[grade],healer:0});assert(r.turn<=s.bosses[grade].limit);assert(r.members.every(m=>m.hp>=0&&m.mp>=0));}
+const harmless={...s.bosses.S,hp:100000,attack:0,skill:0,aoe:0,limit:10};const mpParty=[{rank:'S',...s.hunters.S,attack:0,heal:0,healSkill:0,hpItems:0,mpItems:3}];const before=JSON.stringify(mpParty);
+const mp=s.simulate({grade:'S',party:mpParty,boss:harmless,healer:0,penalty:false,items:true});assert.equal(JSON.stringify(mpParty),before);assert.equal(mp.mpItemsUsed,3);assert.equal(mp.totalItemMP,1500);assert.equal(mp.totalDamage,7500);assert(mp.logs.every(l=>l.events.filter(x=>x.startsWith('참여자')).length===1));for(const l of mp.logs)if(l.events.some(e=>e.includes('MP 회복 아이템')))assert(!l.events.some(e=>e.startsWith('참여자')&&e.includes('공격')));
+const hp=s.simulate({grade:'S',party:[{rank:'S',hp:2000,mp:0,attack:0,skill:0,cost:0,heal:0,healSkill:0,healCost:0,hpItems:1,mpItems:0}],boss:{...harmless,attack:600,limit:4},healer:0,pattern:'basic',items:true,hpThreshold:75});assert.equal(hp.hpItemsUsed,1);assert.equal(hp.totalHealing,600);assert.equal(hp.members[0].hp,200);assert(hp.logs[1].events[0].includes('HP 회복 아이템'));
+const off=s.simulate({grade:'S',party:mpParty,boss:harmless,healer:0,penalty:false,items:false});assert.equal(off.mpItemsUsed,0);assert.equal(off.members[0].mpItems,3);assert(off.totalDamage<mp.totalDamage);
+const dead=s.simulate({grade:'S',party:[{rank:'F',...s.hunters.F,hpItems:9,mpItems:9}],boss:{...harmless,attack:1000},pattern:'basic',healer:0,items:true});assert.equal(dead.outcome,'defeat');assert.equal(dead.hpItemsUsed,0);
+assert.equal(s.simulate({grade:'A',party:[{rank:'S',...s.hunters.S}],boss:{...s.bosses.A,hp:1},healer:0}).outcome,'victory');assert.throws(()=>s.simulate({grade:'S',party:mpParty,boss:{...harmless,limit:Infinity},healer:0}));assert.throws(()=>s.simulate({grade:'S',party:[{...mpParty[0],mpItems:-1}],boss:harmless,healer:0}));
+console.log('S–F presets, exact rounded boss stats, hunter MP, unrestricted parties and item-action regression tests passed');
