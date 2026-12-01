@@ -1,0 +1,4 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../guild-card-export.js'),'utf8'),sandbox);const snapshot=sandbox.window.CheonhoCardExport.snapshot;
+const data=snapshot({rank:'S',department:'azure',credential_id:'ABC12345',portrait_path:'portrait.webp',title_id:'t',titles:[{id:'t',label:'게이트 수호자',emblem:'gate',color:'#B8A4FF'}],hp:180,mp:200,balance:12000,access_token:'PRIVATE'},'유백서');
+assert.equal(data.name,'유백서');assert.equal(data.rank,'S');assert.equal(data.title.label,'게이트 수호자');assert.deepEqual(Object.keys(data).sort(),['credential','department','name','portrait','rank','title']);assert(!JSON.stringify(data).includes('PRIVATE'));assert.equal(snapshot({rank:'invalid'},'이름').rank,null);console.log('ID card export privacy and identity tests passed');
