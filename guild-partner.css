@@ -51,3 +51,25 @@
 .partner-actions button[data-action=match],.partner-actions button[data-action=save]{background:#922d43;border-color:#ce586f}
 .partner-actions button[data-action=reset]{background:transparent;border-color:#575966;color:#b1b3c0}
 @media(max-height:520px){.partner-head{padding-bottom:7px}.partner-head h2::before{display:none}.partner-result{margin:9px 0}.partner-portrait{width:min(100%,90px,20dvh)}.partner-chain{padding-top:0}.partner-person strong{margin:5px 0 3px}.partner-role{font-size:7px;padding:2px 4px}}
+
+/* Guild certificate ornament and department insignia. */
+.partner-dialog{background-image:radial-gradient(circle at 0 60%,transparent 85px,#b6556b12 86px,transparent 87px,transparent 117px,#bdc3db10 118px,transparent 119px),radial-gradient(circle at 100% 40%,transparent 95px,#b6556b12 96px,transparent 97px,transparent 137px,#bdc3db10 138px,transparent 139px),radial-gradient(ellipse at 50% 50%,#9d344025,transparent 70%),linear-gradient(135deg,#252632,#12131b 65%,#291923);outline:1px solid #a0a4ba20;outline-offset:-6px}
+.partner-head h2::before{color:#eea0b0;letter-spacing:.14em}
+.partner-head{position:relative}
+.partner-head::after{content:"◆";position:absolute;bottom:-6px;left:50%;font-size:8px;line-height:11px;color:#cd7e90;background:#20212b;padding:0 8px}
+.partner-result{gap:2px;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)}
+.partner-portrait{overflow:visible;padding:4px;background:linear-gradient(135deg,#f1f1f7,#777c91 32%,#373947 55%,#b9bdcd);filter:drop-shadow(0 5px 8px #0006)}
+.partner-portrait::before{content:"";position:absolute;inset:7px;border:1px solid #ffffff30;z-index:1;pointer-events:none}
+.partner-portrait::after{width:30px;box-shadow:0 3px 0 #e26a8233}
+.partner-team-crest{position:absolute;width:30px;height:30px;right:5px;bottom:5px;background:#1a1b25e8;border-radius:50%;z-index:2}
+.partner-team-crest svg,.partner-link-seal svg{width:100%;height:100%;display:block;fill:none;stroke:#e4e5ee;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.partner-team-crest .crest-inner,.partner-link-seal .crest-inner{stroke:#c56c84;stroke-width:.7}
+.partner-team-crest .crest-rays,.partner-link-seal .crest-rays{stroke:#b26a7d;stroke-width:1}
+.partner-chain{position:relative;padding-top:36px;display:flex;align-items:center;flex-direction:column}
+.partner-link-seal{width:38px;height:38px;background:#20212b;border-radius:50%;position:relative;z-index:1;box-shadow:0 0 0 4px #201b26bb}
+.partner-link-line{position:absolute;top:54px;left:-8px;right:-8px;height:9px;background:repeating-linear-gradient(135deg,transparent 0 5px,#ced1de 5px 7px,transparent 7px 12px);border-top:1px solid #b7bac97a;border-bottom:1px solid #b7bac97a;opacity:.8}
+.partner-chain small{font:7px/1.4 monospace;letter-spacing:.12em;color:#df9cae;margin-top:11px}
+.partner-person .partner-rank{letter-spacing:.04em;border-radius:2px;background:linear-gradient(120deg,#a2394f3b,#a2394f16);border-color:#d474895e;padding:2px 9px}
+.partner-actions{border-top:1px solid #ffffff10;padding-top:10px}
+
+@media(max-height:520px){.partner-chain{padding-top:12px}.partner-link-line{top:30px}.partner-team-crest{width:24px;height:24px}.partner-actions{padding-top:6px}}
